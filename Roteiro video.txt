@@ -1,0 +1,37 @@
+Boa noite pessoal!
+Somos o Game Burguer , hoje iremos apresentar o nosso projeto final, o grupo todo entrou em um acordo de fazer um trabalho para uma hamburgueria, nesse projeto elaboramos um site utilizando as ferramentas: JavaScript, HTML5 e CSS.
+Montamos um site básico visando uma experiência única para os nossos gamers que desejam pedir lanches de maneira que se sintam em casa. Nosso site é todo personalizado no tema de games/jogos, tanto os lanches quanto a nossa página.
+Nosso grupo se empenhou bastante nesse projeto, foi discutido muitos assuntos para entregarmos o melhor resultado possível, muitas ideias e etc.
+No nosso projeto decidimos "adicionar" um painel para os administradores da hamburgueria, nesse painel é possível ver a quantidade de pedidos, clientes que entraram na loja, e quanto foi faturado no dia.
+Esse site tem algumas funções básicas mas que tornam ele muito dinâmico , por exemplo:
+<nav id="nav-menu">
+            <a href="#" onclick="mostrarPagina('inicio')" class="nav-link ativo">Início</a>
+            <a href="#" onclick="mostrarPagina('cardapio')" class="nav-link">Cardápio</a>
+            <a href="#" onclick="mostrarPagina('pedidos')" class="nav-link">Pedidos</a>
+            <a href="#" onclick="mostrarPagina('contato')" class="nav-link">Contato</a>
+        </nav>
+Essa função permite que o usuário possa navegar entre as abas tranquilamente e de uma forma muito simples e prática, conseguindo separar as páginas e assim tendo uma boa distribuição no nosso site.
+
+Agora quanto a matéria de IoT, foi desenvolvido um sensor de temperatura para a chapa da nossa hamburgueria. Assim mantendo a chapa na temperatura adequada para fazer os nossos lanches e entrega-los da melhor maneira para os nossos clientes!
+
+E para rodar tudo de maneira perfeita , escolhemos usar as seguintes peças: 
+
+Processador - Ryzen 7 5700G
+Placa Mãe - Aorus B550m Elite
+Memória Ram - 2x8 3200mhz Totalizando 16 GB RAM
+SSD NVME - 1 TB
+Fonte 600w para garantir que tudo irá funcionar de maneira correta sem riscos
+Cooler Básico para ajudar a manter a temperatura dos componentes para que consigam entregar o melhor resultado possível
+Monitor Dell (FULL HD 75HZ)
+ 
+Agora quanto aos periféricos usaremos o básico bem feito, utilizaremos os seguintes periféricos:
+
+Mouse Dell
+Teclado Dell
+Fone Headset Dell
+
+
+
+Agradecemos aos nossos professores que nos ajudaram bastante nesse projeto que com certeza será inesquecível para aos envolvidos! 
+Hebert , Helio  , Antonio e Norberto.
+

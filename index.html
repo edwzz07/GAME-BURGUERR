@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Burguer</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Icones do Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!--  TELA DE LOGIN  -->
+    <!-- Modal de login. Clicar fora da caixinha fecha -->
+    <div id="tela-login" onclick="fecharLoginSeClicarFora(event)">
+        <div class="login-caixa">
+
+            <!-- Botão X para fechar o modal -->
+            <button class="login-fechar" onclick="fecharLogin()" title="Fechar">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="login-logo">🎮</div>
+            <h1 class="login-titulo">Game Burguer</h1>
+
+            <!-- ---- SEÇÃO DE LOGIN ---- -->
+            <div id="secao-login">
+                <p class="login-subtitulo">Faça login para continuar</p>
+
+                <div id="login-erro" class="login-erro" style="display: none;">
+                    <i class="fas fa-exclamation-circle"></i> Usuário ou senha incorretos!
+                </div>
+
+                <form onsubmit="fazerLogin(event)">
+                    <div class="campo">
+                        <label for="login-usuario">Usuário</label>
+                        <input type="text" id="login-usuario" placeholder="Digite seu usuário" autocomplete="off">
+                    </div>
+                    <div class="campo">
+                        <label for="login-senha">Senha</label>
+                        <input type="password" id="login-senha" placeholder="Digite sua senha">
+                    </div>
+                    <button type="submit" class="btn-principal btn-login-entrar">
+                        <i class="fas fa-sign-in-alt"></i> Entrar
+                    </button>
+                </form>
+
+                <div class="login-trocar">
+                    <p>Não tem conta? <a href="#" onclick="mostrarCadastro()">Criar conta</a></p>
+                </div>
+            </div>
+
+            <!-- ---- SEÇÃO DE CADASTRO ---- -->
+            <div id="secao-cadastro" style="display: none;">
+                <p class="login-subtitulo">Crie sua conta grátis</p>
+
+                <div id="cadastro-erro" class="login-erro" style="display: none;">
+                    <i class="fas fa-exclamation-circle"></i> <span id="cadastro-erro-texto"></span>
+                </div>
+
+                <form onsubmit="fazerCadastro(event)">
+                    <div class="campo">
+                        <label for="cad-nome">Seu Nome</label>
+                        <input type="text" id="cad-nome" placeholder="Como quer ser chamado?" autocomplete="off">
+                    </div>
+                    <div class="campo">
+                        <label for="cad-usuario">Usuário</label>
+                        <input type="text" id="cad-usuario" placeholder="Escolha um nome de usuário" autocomplete="off">
+                    </div>
+                    <div class="campo">
+                        <label for="cad-senha">Senha</label>
+                        <input type="password" id="cad-senha" placeholder="Crie uma senha">
+                    </div>
+                    <div class="campo">
+                        <label for="cad-confirmar">Confirmar Senha</label>
+                        <input type="password" id="cad-confirmar" placeholder="Repita a senha">
+                    </div>
+                    <button type="submit" class="btn-principal btn-login-entrar">
+                        <i class="fas fa-user-plus"></i> Criar Conta
+                    </button>
+                </form>
+
+                <div class="login-trocar">
+                    <p>Já tem conta? <a href="#" onclick="mostrarLogin()">Fazer login</a></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!--  CABEÇALHO / NAVEGAÇÃO  -->
+    <header>
+        <div class="logo">
+            <span class="logo-icon"></span>
+            <span class="logo-text">Game Burguer</span>
+        </div>
+
+        <!-- Menu hamburguer para celular -->
+        <button class="menu-toggle" onclick="abrirMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav id="nav-menu">
+            <a href="#" onclick="mostrarPagina('inicio')" class="nav-link ativo">Início</a>
+            <a href="#" onclick="mostrarPagina('cardapio')" class="nav-link">Cardápio</a>
+            <a href="#" onclick="mostrarPagina('pedidos')" class="nav-link">Pedidos</a>
+            <a href="#" onclick="mostrarPagina('contato')" class="nav-link">Contato</a>
+        </nav>
+
+        <!-- Ícone do carrinho -->
+        <div class="carrinho-icon" onclick="mostrarPagina('pedidos')">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="carrinho-contador" id="carrinho-contador">0</span>
+        </div>
+
+        <!-- Botão Entrar (visível quando ninguém está logado) -->
+        <button class="btn-entrar-header" id="btn-entrar" onclick="abrirLogin()">
+            <i class="fas fa-sign-in-alt"></i> Entrar
+        </button>
+
+        <!-- Chip do usuário logado (aparece após o login) -->
+        <div class="usuario-chip" id="usuario-chip" style="display: none;">
+            <i class="fas fa-user-circle"></i>
+            <span id="nome-chip">Jogador</span>
+            <button class="btn-sair-header" onclick="sair()">
+                <i class="fas fa-sign-out-alt"></i> Sair
+            </button>
+        </div>
+    </header>
+
+    <!-- PÁGINA INÍCIO  -->
+    <section id="inicio" class="pagina ativa">
+
+        <!-- Banner principal -->
+        <div class="banner">
+            <div class="banner-texto">
+                <h1>Os melhores burgers do jogo!</h1>
+                <p>Lanches épicos para jogadores épicos. Nível máximo de sabor garantido!</p>
+                <button class="btn-principal" onclick="mostrarPagina('cardapio')">
+                    <i class="fas fa-gamepad"></i> Ver Cardápio
+                </button>
+            </div>
+            <div class="banner-imagem">
+                <!-- Imagem representada por emoji grande -->
+                <div class="burger-emoji">🍔</div>
+            </div>
+        </div>
+
+        <!-- Seção de destaques -->
+        <div class="destaques">
+            <h2>Por que escolher a Game Burguer?</h2>
+            <div class="cards-info">
+                <div class="card-info">
+                    <i class="fas fa-fire"></i>
+                    <h3>Ingredientes Frescos</h3>
+                    <p>Tudo feito na hora, com ingredientes selecionados todo dia.</p>
+                </div>
+                <div class="card-info">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Entrega Rápida</h3>
+                    <p>Sua comida chega em até 30 minutos ou a próxima é por nossa conta!</p>
+                </div>
+                <div class="card-info">
+                    <i class="fas fa-star"></i>
+                    <h3>Qualidade Top</h3>
+                    <p>Avaliados com 5 estrelas pelos melhores jogadores da região.</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- PÁGINA CARDÁPIO  -->
+    <section id="cardapio" class="pagina">
+
+        <div class="pagina-titulo">
+            <h2><i class="fas fa-utensils"></i> Nosso Cardápio</h2>
+            <p>Escolha seu lanche favorito e adicione ao carrinho!</p>
+        </div>
+
+        <div class="grid-lanches" id="grid-lanches">
+            <!-- Os cards dos lanches são criados pelo JavaScript -->
+        </div>
+
+    </section>
+
+    <!-- PÁGINA DE PEDIDOS  -->
+    <section id="pedidos" class="pagina">
+
+        <div class="pagina-titulo">
+            <h2><i class="fas fa-shopping-cart"></i> Meu Pedido</h2>
+            <p>Confira os itens que você adicionou ao carrinho.</p>
+        </div>
+
+        <div class="pedido-container">
+
+            <!-- Lista de itens do carrinho -->
+            <div class="lista-pedido" id="lista-pedido">
+                <!-- Preenchida pelo JavaScript -->
+                <div class="carrinho-vazio" id="carrinho-vazio">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Seu carrinho está vazio!</p>
+                    <button class="btn-principal" onclick="mostrarPagina('cardapio')">Ver Cardápio</button>
+                </div>
+            </div>
+
+            <!-- Resumo do pedido -->
+            <div class="resumo-pedido" id="resumo-pedido" style="display: none;">
+                <h3>Resumo</h3>
+                <div class="total-linha">
+                    <span>Total de itens:</span>
+                    <span id="total-itens">0</span>
+                </div>
+                <div class="total-linha destaque">
+                    <span>Total a pagar:</span>
+                    <span id="total-valor">R$ 0,00</span>
+                </div>
+                <button class="btn-principal btn-finalizar" onclick="finalizarPedido()">
+                    <i class="fas fa-check"></i> Finalizar Pedido
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PÁGINA CONTATO  -->
+    <section id="contato" class="pagina">
+
+        <div class="pagina-titulo">
+            <h2><i class="fas fa-envelope"></i> Fale Conosco</h2>
+            <p>Tem alguma dúvida ou sugestão? Entre em contato!</p>
+        </div>
+
+        <div class="contato-container">
+
+            <!-- Formulário de contato -->
+            <div class="formulario-contato">
+                <h3>Envie uma mensagem</h3>
+                <form onsubmit="enviarFormulario(event)">
+                    <div class="campo">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" placeholder="Seu nome completo" required>
+                    </div>
+                    <div class="campo">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="campo">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" rows="5" placeholder="Escreva sua mensagem aqui..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-principal">
+                        <i class="fas fa-paper-plane"></i> Enviar Mensagem
+                    </button>
+                </form>
+            </div>
+
+            <!-- Informações de contato -->
+            <div class="info-contato">
+                <h3>Informações</h3>
+
+                <div class="info-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <strong>WhatsApp</strong>
+                        <p>(11) 99999-0101</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fab fa-instagram"></i>
+                    <div>
+                        <strong>Instagram</strong>
+                        <p>@gameburguer_oficial</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Endereço</strong>
+                        <p>Rua dos Jogadores, 404<br>Bairro Pixel, São Paulo - SP</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Horário</strong>
+                        <p>Seg a Sex: 11h às 23h<br>Sab e Dom: 11h às 00h</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PÁGINA ACOMPANHAR PEDIDO  -->
+    <section id="acompanhar" class="pagina">
+
+        <div class="pagina-titulo">
+            <h2><i class="fas fa-motorcycle"></i> Acompanhar Pedido</h2>
+            <p>Fique de olho — seu lanche está a caminho!</p>
+        </div>
+
+        <div class="acompanhar-container">
+
+            <!-- Número do pedido -->
+            <div class="pedido-numero">
+                <span>Pedido</span>
+                <strong id="acomp-numero">#0000</strong>
+            </div>
+
+            <!-- Resumo do que foi pedido -->
+            <div class="acomp-resumo" id="acomp-resumo"></div>
+
+            <!-- Timeline de status -->
+            <div class="timeline-pedido">
+
+                <div class="etapa-pedido" id="etapa-1">
+                    <div class="etapa-icone">✅</div>
+                    <div class="etapa-info">
+                        <strong>Pedido Recebido</strong>
+                        <span>Seu pedido chegou até nós!</span>
+                    </div>
+                    <div class="etapa-status ativo">Concluído</div>
+                </div>
+
+                <div class="linha-timeline" id="linha-1"></div>
+
+                <div class="etapa-pedido aguardando" id="etapa-2">
+                    <div class="etapa-icone">🍔</div>
+                    <div class="etapa-info">
+                        <strong>Preparando seu lanche</strong>
+                        <span>O chef está no forno!</span>
+                    </div>
+                    <div class="etapa-status" id="status-2">Aguardando...</div>
+                </div>
+
+                <div class="linha-timeline" id="linha-2"></div>
+
+                <div class="etapa-pedido aguardando" id="etapa-3">
+                    <div class="etapa-icone">🛵</div>
+                    <div class="etapa-info">
+                        <strong>Saiu para entrega</strong>
+                        <span>Nosso entregador está a caminho!</span>
+                    </div>
+                    <div class="etapa-status" id="status-3">Aguardando...</div>
+                </div>
+
+                <div class="linha-timeline" id="linha-3"></div>
+
+                <div class="etapa-pedido aguardando" id="etapa-4">
+                    <div class="etapa-icone">🏠</div>
+                    <div class="etapa-info">
+                        <strong>Entregue!</strong>
+                        <span>Bom apetite, jogador!</span>
+                    </div>
+                    <div class="etapa-status" id="status-4">Aguardando...</div>
+                </div>
+
+            </div>
+
+            <button class="btn-principal" style="margin-top: 30px;" onclick="mostrarPagina('inicio')">
+                <i class="fas fa-home"></i> Voltar ao Início
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- RODAPÉ  -->
+    <footer>
+        <p>🎮 Game Burguer &copy; 2024 — Feito com muito sabor e código!</p>
+    </footer>
+
+    <!--  PAINEL DO ADMINISTRADOR  -->
+    <!-- Aparece no lugar do site normal quando o admin faz login -->
+    <div id="painel-admin" style="display: none;">
+
+        <!-- Cabeçalho próprio do admin -->
+        <div class="admin-header">
+            <div class="logo">
+                <span class="logo-icon">🎮</span>
+                <span class="logo-text">Game Burguer</span>
+            </div>
+            <span class="admin-badge"><i class="fas fa-shield-alt"></i> Painel Administrativo</span>
+            <button class="btn-sair-admin" onclick="sair()">
+                <i class="fas fa-sign-out-alt"></i> Sair
+            </button>
+        </div>
+
+        <div class="admin-corpo">
+            <h2 class="admin-titulo">Dashboard — Visão Geral do Dia</h2>
+
+            <!-- Cards de resumo rápido -->
+            <div class="admin-resumo">
+
+                <div class="admin-card-resumo verde">
+                    <i class="fas fa-coins"></i>
+                    <div>
+                        <span class="admin-card-numero" id="admin-lucros">R$ 0,00</span>
+                        <span class="admin-card-rotulo">Lucros do Dia</span>
+                    </div>
+                </div>
+
+                <div class="admin-card-resumo azul">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <span class="admin-card-numero" id="admin-total-clientes">0</span>
+                        <span class="admin-card-rotulo">Clientes Hoje</span>
+                    </div>
+                </div>
+
+                <div class="admin-card-resumo laranja">
+                    <i class="fas fa-receipt"></i>
+                    <div>
+                        <span class="admin-card-numero" id="admin-total-pedidos">0</span>
+                        <span class="admin-card-rotulo">Pedidos Finalizados</span>
+                    </div>
+                </div>
+
+             
+            </div>
+
+            <!-- Grade com os dois painéis de controle -->
+            <div class="admin-grade">
+                
+
+              
+            </div>
+
+            <!-- Tabela de últimas vendas -->
+            <div class="admin-bloco admin-bloco-largo">
+                <h3><i class="fas fa-shopping-bag"></i> Últimas Vendas Registradas</h3>
+                <div id="tabela-vendas">
+                    <p class="sem-dados"><i class="fas fa-info-circle"></i> Nenhuma venda ainda. Finalize um pedido no site para ver aqui.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!--  POPUP DE DADOS DE ENTREGA  -->
+    <div id="popup-entrega" style="display: none;" onclick="fecharEntregaSeClicarFora(event)">
+        <div class="popup-caixa popup-entrega-caixa">
+
+            <button class="login-fechar" onclick="fecharPopupEntrega()" title="Fechar">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="popup-entrega-titulo">
+                <i class="fas fa-map-marker-alt"></i>
+                <h2>Dados de Entrega</h2>
+                <p>Preencha para confirmarmos seu pedido</p>
+            </div>
+
+            <div id="entrega-erro" class="login-erro" style="display: none;">
+                <i class="fas fa-exclamation-circle"></i> <span id="entrega-erro-texto"></span>
+            </div>
+
+            <form onsubmit="confirmarEntrega(event)" class="form-entrega">
+
+                <!-- Linha 1: Nome + Telefone -->
+                <div class="form-linha">
+                    <div class="campo">
+                        <label for="ent-nome">Nome completo</label>
+                        <input type="text" id="ent-nome" placeholder="Seu nome" required>
+                    </div>
+                    <div class="campo">
+                        <label for="ent-telefone">Telefone</label>
+                        <input type="tel" id="ent-telefone" placeholder="(11) 99999-9999" oninput="mascaraTelefone(this)" maxlength="15" required>
+                    </div>
+                </div>
+
+                <!-- Linha 2: CEP + Bairro -->
+                <div class="form-linha">
+                    <div class="campo campo-pequeno">
+                        <label for="ent-cep">CEP</label>
+                        <input type="text" id="ent-cep" placeholder="00000-000" oninput="mascaraCep(this)" maxlength="9" required>
+                    </div>
+                    <div class="campo">
+                        <label for="ent-bairro">Bairro</label>
+                        <input type="text" id="ent-bairro" placeholder="Seu bairro" required>
+                    </div>
+                </div>
+
+                <!-- Linha 3: Rua + Número -->
+                <div class="form-linha">
+                    <div class="campo">
+                        <label for="ent-rua">Rua / Endereço</label>
+                        <input type="text" id="ent-rua" placeholder="Nome da rua" required>
+                    </div>
+                    <div class="campo campo-pequeno">
+                        <label for="ent-numero">Número</label>
+                        <input type="text" id="ent-numero" placeholder="Nº" required>
+                    </div>
+                </div>
+
+                <!-- Linha 4: Cidade + Complemento -->
+                <div class="form-linha">
+                    <div class="campo">
+                        <label for="ent-cidade">Cidade</label>
+                        <input type="text" id="ent-cidade" placeholder="Sua cidade" required>
+                    </div>
+                    <div class="campo">
+                        <label for="ent-complemento">Complemento <span class="opcional">(opcional)</span></label>
+                        <input type="text" id="ent-complemento" placeholder="Apto, bloco, referência...">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-principal btn-confirmar-entrega">
+                    <i class="fas fa-check"></i> Confirmar Pedido
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <!--  POPUP DE PARABÉNS  -->
+    <div id="popup-parabens" style="display: none;" onclick="fecharPopupSeClicarFora(event)">
+        <div class="popup-caixa">
+            <div class="popup-confete">🎉</div>
+            <h2 class="popup-titulo">Parabéns pela compra!</h2>
+            <p class="popup-subtitulo">Seu pedido foi confirmado com sucesso!</p>
+
+            <!-- Número do pedido -->
+            <div class="popup-numero" id="popup-numero">#0000</div>
+
+            <!-- Itens do pedido -->
+            <div class="popup-itens" id="popup-itens"></div>
+
+            <!-- Total pago -->
+            <div class="popup-total">
+                <span>Total pago</span>
+                <strong id="popup-total-valor">R$ 0,00</strong>
+            </div>
+
+            <button class="btn-principal popup-btn-acomp" onclick="irParaAcompanhamento()">
+                <i class="fas fa-motorcycle"></i> Acompanhar Pedido
+            </button>
+        </div>
+    </div>
+
+    <!-- Alerta de pedido finalizado -->
+    <div class="alerta" id="alerta">
+        <i class="fas fa-check-circle"></i>
+        <span id="alerta-texto">Mensagem aqui</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
